@@ -32,8 +32,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Aura Android APK (Latest)
-          body: Direct installable Android APK for Aura Voice Agent (lock-screen icon, Hello Aura wake word, Hindi replies, direct calls & SMS, offline sunrise/sunset).
+          name: Aura Android APK (v1.0.1)
+          body: Play-Protect-friendly Android APK for Aura Voice Agent (removed SEND_SMS, uses safe system SMS composer; keeps lock-screen icon, Hello Aura wake word, Hindi replies, direct calls, WhatsApp, and offline sunrise/sunset).
           files: Aura-Android.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

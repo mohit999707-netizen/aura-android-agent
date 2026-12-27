@@ -6,9 +6,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- Direct Calls, SMS & Contacts -->
+    <!-- Direct Calls & Contacts (SMS uses safe system composer without SEND_SMS to avoid Play Protect blocks) -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <!-- Location for Sunrise/Sunset & Travel -->

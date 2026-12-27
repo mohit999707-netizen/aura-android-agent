@@ -108,7 +108,6 @@ class MainActivity : AppCompatActivity() {
         val list = mutableListOf(
             Manifest.permission.RECORD_AUDIO,
             Manifest.permission.CALL_PHONE,
-            Manifest.permission.SEND_SMS,
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
@@ -140,7 +139,7 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
         tvPermSummary.text = if (missing == 0) {
-            "All permissions granted (Mic, Call, SMS, Contacts, Location)"
+            "All permissions granted (Mic, Call, Contacts, Location)"
         } else {
             "$missing permission(s) needed — tap Grant Permissions below"
         }

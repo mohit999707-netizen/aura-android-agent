@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.net.Uri
-import android.telephony.SmsManager
 import androidx.core.content.ContextCompat
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -211,22 +210,6 @@ object CommandProcessor {
 
     fun sendSms(ctx: Context, phone: String, message: String) {
         val clean = phone.replace(Regex("[^+0-9]"), "")
-        val canDirect = ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) ==
-            PackageManager.PERMISSION_GRANTED
-        if (canDirect) {
-            try {
-                @Suppress("DEPRECATION")
-                val sms = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                    ctx.getSystemService(SmsManager::class.java) ?: SmsManager.getDefault()
-                } else {
-                    SmsManager.getDefault()
-                }
-                sms.sendTextMessage(clean, null, message, null, null)
-                return
-            } catch (_: Exception) {
-                // fallback to composer below
-            }
-        }
         val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$clean")).apply {
             putExtra("sms_body", message)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
