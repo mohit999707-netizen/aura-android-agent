@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,7 +22,18 @@ jobs:
           gradle-version: '8.8'
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
+      - name: Copy APK with clean name
+        run: cp app/build/outputs/apk/debug/app-debug.apk Aura-Android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Aura-Android-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Aura-Android.apk
+      - name: Publish Direct Download Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Aura Android APK (Latest)
+          body: Direct installable Android APK for Aura Voice Agent (lock-screen icon, Hello Aura wake word, Hindi replies, direct calls & SMS, offline sunrise/sunset).
+          files: Aura-Android.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
