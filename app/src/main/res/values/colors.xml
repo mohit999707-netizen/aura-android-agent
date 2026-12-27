@@ -1,0 +1,10 @@
+<resources>
+    <color name="bg_canvas">#0B1017</color>
+    <color name="bg_surface">#121A25</color>
+    <color name="bg_elevated">#182231</color>
+    <color name="ink_primary">#F3F5F8</color>
+    <color name="ink_secondary">#9AA8BC</color>
+    <color name="amber">#F5A623</color>
+    <color name="teal">#2DD4BF</color>
+    <color name="rose">#F87171</color>
+</resources>
